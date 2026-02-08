@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Bisnis Jastip vs E-Commerce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Blue and Orange Theme */
+            --bg-color: #003366;
+            /* Deep Blue */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #f0f0f0;
+            --accent-color: #ff8c00;
+            /* Vibrant Orange */
+            --accent-secondary: #00aaff;
+            /* Light Blue */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-size: 1.25rem;
+            /* Increased Base Font Size */
+        }
+
+        /* Liquid Background Animation */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #003366 0%, #0055a4 100%);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.7;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: var(--accent-secondary);
+            /* Light Blue */
+            animation-delay: 0s;
+            opacity: 0.4;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: #002244;
+            /* Darker Blue */
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 30%;
+            right: 20%;
+            width: 30vw;
+            height: 30vw;
+            background: var(--accent-color);
+            /* Orange */
+            opacity: 0.6;
+            animation-delay: -10s;
+        }
+
+        .blob-4 {
+            bottom: 20%;
+            left: 10%;
+            width: 20vw;
+            height: 20vw;
+            background: #ff5722;
+            /* Deep Orange */
+            opacity: 0.5;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 8rem;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 5rem;
+            /* Large Title */
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 span {
+            color: var(--accent-color);
+        }
+
+        h2 {
+            font-size: 3rem;
+            /* Large Section Headers */
+            margin-bottom: 2.5rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--glass-border);
+            padding-bottom: 0.8rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--accent-secondary);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            /* Large Paragraph Text */
+        }
+
+        li {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 2rem;
+        }
+
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: var(--glass-shadow);
+            padding: 4rem;
+            margin-bottom: 5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .glass-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 3rem 0;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background: rgba(255, 140, 0, 0.2);
+            /* Orange tint */
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Highlights */
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .box-highlight {
+            background: rgba(255, 140, 0, 0.15);
+            border: 2px solid var(--accent-color);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .emoji-icon {
+            font-size: 2rem;
+            margin-right: 0.8rem;
+            vertical-align: middle;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 6rem 2rem;
+            margin-top: 6rem;
+            border-top: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .glass-panel {
+                padding: 2rem;
+            }
+
+            p,
+            li,
+            td {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Animation -->
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="glass-panel visible">
+                <h1>DOKUMEN ANALISIS<br><span>JASTIP vs E-COMMERCE</span></h1>
+                <p
+                    style="font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-secondary); font-weight: 600;">
+                    Strategi Menang Melawan Raksasa</p>
+            </div>
+            <p class="highlight"
+                style="font-size: 1.6rem; background: rgba(0,0,0,0.3); display: inline-block; padding: 1rem 2rem; border-radius: 50px;">
+                <strong>Use Case:</strong> Titip Beli Barang Branded (Tas/Sepatu) Total USD 450
+            </p>
+        </header>
+
+        <!-- Section 1 -->
+        <section class="glass-panel">
+            <h2>1️⃣ Latar Belakang Masalah</h2>
+            <p>Banyak pembeli Indonesia ingin membeli barang dari luar negeri karena:</p>
+            <ul>
+                <li>Produk lebih murah di negara asal</li>
+                <li>Banyak item limited edition</li>
+                <li>Kualitas lebih terjamin</li>
+            </ul>
+            <p>Namun, pembelian lewat e-commerce internasional sering membuat harga <span
+                    class="highlight">membengkak</span> karena ongkir internasional, asuransi, pajak impor + PPN, dan
+                biaya admin.</p>
+            <p><em>Pertanyaan: Apakah jastip masih lebih murah dibanding e-commerce jika pajak tetap berlaku?</em></p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="glass-panel">
+            <h2>2️⃣ Simulasi Perhitungan Biaya</h2>
+            <p><span class="emoji-icon">🎯</span> <strong>Asumsi:</strong> Harga Barang USD 450 | Kurs Rp 16.000 | Bea
+                Masuk 10% | PPN 11%</p>
+
+            <h3><span class="emoji-icon">🛒</span> Skenario A — Beli Via E-Commerce</h3>
+            <p>Dasar Pajak: <strong>CIF</strong> (Barang + Ongkir + Asuransi)</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Komponen</th>
+                            <th>Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Harga Barang</td>
+                            <td>USD 450</td>
+                        </tr>
+                        <tr>
+                            <td>Ongkir + Asuransi</td>
+                            <td>USD 100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total CIF</strong></td>
+                            <td><strong>USD 550</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Bea Masuk (10%)</td>
+                            <td>USD 55</td>
+                        </tr>
+                        <tr>
+                            <td>PPN (11%)</td>
+                            <td>USD 66</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Pajak</strong></td>
+                            <td><strong>USD 121</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="highlight">➡️ Total Dibayar: USD 671 (≈ Rp 10.736.000)</p>
+
+            <br>
+
+            <h3><span class="emoji-icon">🧳</span> Skenario B — Jastip Legal (FOB)</h3>
+            <p>Dasar Pajak: <strong>FOB</strong> (Barang Saja)</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Komponen</th>
+                            <th>Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Harga Barang</td>
+                            <td>USD 450</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FOB</strong></td>
+                            <td><strong>USD 450</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Bea Masuk (10%)</td>
+                            <td>USD 45</td>
+                        </tr>
+                        <tr>
+                            <td>PPN (11%)</td>
+                            <td>USD 54</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Pajak</strong></td>
+                            <td><strong>USD 99</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="highlight">➡️ Total Dibayar: USD 549 (≈ Rp 8.784.000)</p>
+
+            <br>
+
+            <div class="box-highlight">
+                <h3 style="margin-top: 0; color: var(--accent-color);">📊 Perbandingan Akhir</h3>
+                <div class="table-container" style="background: transparent; border: none; margin: 1rem 0;">
+                    <table>
+                        <tr>
+                            <th style="background: rgba(255,255,255,0.1);">Metode</th>
+                            <th style="background: rgba(255,255,255,0.1);">Total Bayar</th>
+                        </tr>
+                        <tr>
+                            <td>E-Commerce</td>
+                            <td>Rp 10,7 Juta</td>
+                        </tr>
+                        <tr>
+                            <td>Jastip Legal</td>
+                            <td>Rp 8,7 Juta</td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-bottom: 0;"><span class="emoji-icon">✅</span> <strong>Jastip lebih hemat ± Rp 2
+                        Juta</strong> tanpa menghindari pajak.</p>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="glass-panel">
+            <h2>3️⃣ Keunggulan Kompetitif</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faktor</th>
+                            <th>Jastip</th>
+                            <th>E-Commerce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dasar Pajak</td>
+                            <td>FOB (Lebih Kecil)</td>
+                            <td>CIF (Lebih Besar)</td>
+                        </tr>
+                        <tr>
+                            <td>Waktu Kirim</td>
+                            <td>Lebih Cepat (Ikut Traveler)</td>
+                            <td>Lama</td>
+                        </tr>
+                        <tr>
+                            <td>Risiko Rusak</td>
+                            <td>Rendah (Dibawa Langsung)</td>
+                            <td>Tinggi</td>
+                        </tr>
+                        <tr>
+                            <td>Cek Barang</td>
+                            <td>Ya (Real-time)</td>
+                            <td>Tidak</td>
+                        </tr>
+                        <tr>
+                            <td>Barang Limited</td>
+                            <td>Mudah Dicari</td>
+                            <td>Sering Unavailable</td>
+                        </tr>
+                        <tr>
+                            <td>Harga</td>
+                            <td>Fleksibel (Bisa Diskon Lokal)</td>
+                            <td>Fix</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="glass-panel">
+            <h2>4️⃣ Alternatif Legal yang Bikin Menang</h2>
+
+            <h3>A. VAT Refund (Potong 10-20%)</h3>
+            <p>Di UK/Eropa, turis bisa klaim VAT Refund. Harga barang USD 450 bisa jadi <strong>USD 383</strong> setelah
+                refund. Pajak impor dihitung dari harga bersih ini, membuat total akhir jauh lebih murah.</p>
+
+            <h3>B. Keunggulan FOB vs CIF</h3>
+            <p>Selisih dasar pajak bisa USD 80-150 lebih kecil pada Jastip, membuat pajak otomatis lebih ringan.</p>
+
+            <h3>C. Real-Time Personalization</h3>
+            <p>Buyer bisa minta cek ukuran sepatu, foto kondisi barang, atau video saat di toko. Risiko salah ukuran
+                jauh lebih kecil.</p>
+
+            <h3>D. Akses Barang Langka</h3>
+            <p>Traveler bisa membeli di Factory Outlet, toko diskon lokal, atau event pop-up yang tidak tersedia online.
+            </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="glass-panel">
+            <h2>5️⃣ Positioning Produk Kuat</h2>
+            <p class="highlight" style="font-size: 1.6rem; font-style: italic;">"Bukan ngakal-ngakalin pajak — tapi
+                lebih cerdas memanfaatkan sistem legal yang ada."</p>
+
+            <h3>Problem Jastip Dalam Negeri</h3>
+            <ul>
+                <li><span class="emoji-icon">💸</span> Ongkir mahal untuk antarpulau.</li>
+                <li><span class="emoji-icon">📦</span> Risiko rusak/hilang tinggi di ekspedisi.</li>
+                <li><span class="emoji-icon">⏳</span> Lama sampai (3-10 hari).</li>
+                <li><span class="emoji-icon">❌</span> Barang UMKM/Oleh-oleh sering tidak ada online.</li>
+            </ul>
+
+            <h3>Solusi Jastip</h3>
+            <ul>
+                <li><strong>Ongkir "Tersembunyi" = 0</strong>: Memanfaatkan perjalanan yang sudah ada.</li>
+                <li><strong>Human Handling</strong>: Barang dibawa langsung, risiko rusak minim. Cocok untuk
+                    makanan/kerajinan.</li>
+                <li><strong>Real-Time QC</strong>: Buyer bisa minta cek fisik sebelum beli.</li>
+            </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="glass-panel">
+            <h2>6️⃣ Regulasi & Hukum</h2>
+            <h3>A. Legalitas Platform</h3>
+            <p>Perlu Badan Usaha (PT), NIB (Platform Digital), PSE Kominfo, dan kepatuhan UU PDP (Data Pribadi).</p>
+
+            <h3>B. Regulasi Barang</h3>
+            <p>Perhatikan aturan karantina untuk makanan/hewan/tumbuhan, BPOM untuk kosmetik komersial, dan larangan
+                barang berbahaya di pesawat.</p>
+
+            <h3>C. Posisi Hukum Traveler</h3>
+            <p>Traveler adalah individu, bukan ekspedisi. Batasi kuantitas agar tetap personal use/titipan, bukan dagang
+                skala besar tanpa izin impor komersial.</p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="glass-panel">
+            <h2>7️⃣ Trust Architecture</h2>
+            <p>Kunci sukses Jastip adalah <strong>Trust</strong>. Membangun kepercayaan "Orang asing percaya orang
+                asing".</p>
+            <ul>
+                <li><strong>Identity</strong>: KYC Berlapis (KTP, Selfie, Sosmed).</li>
+                <li><strong>Review yang Relevan</strong>: "Ramah", "Teliti", "Rapih".</li>
+                <li><strong>Escrow System</strong>: Uang ditahan platform sampai barang diterima.</li>
+                <li><strong>Mitigasi Risiko</strong>: Asuransi mikro untuk kerusakan/kehilangan.</li>
+            </ul>
+        </section>
+
+        <!-- Section 8: Monetization (New) -->
+        <section class="glass-panel">
+            <h2>8️⃣ Model Monetisasi (How to Monetize)</h2>
+            <p>Bagaimana platform jastip dan traveler mendapatkan keuntungan yang sustainable?</p>
+
+            <h3>A. Service Fee (Biaya Jasa)</h3>
+            <p>Pendapatan utama dari mark-up jasa titip yang transparan.</p>
+            <ul>
+                <li><strong>Dynamic Pricing Engine</strong>: Fee ditentukan berdasarkan berat, dimensi, kerumitan, dan
+                    urgensi barang.</li>
+                <li><strong>Fragile Mode</strong>: Fee ekstra untuk barang pecah belah atau makanan yang butuh handling
+                    khusus (hand-carry).</li>
+            </ul>
+
+            <h3>B. Commission on Finds</h3>
+            <p>Fitur <strong>"Local Finder"</strong>: Traveler mendapatkan komisi tambahan jika berhasil menemukan
+                barang langka atau diskon lokal yang tidak diketahui buyer.</p>
+
+            <h3>C. Insurance Revenue</h3>
+            <p>Platform mengambil margin kecil dari premi <strong>Asuransi Mikro (Escrow Cover)</strong> yang dibayarkan
+                buyer untuk menjamin keamanan barang.</p>
+
+            <h3>D. Deposit Float</h3>
+            <p>Pemanfaatan dana deposit traveler atau escrow buyer dalam instrumen likuid jangka pendek (jika skala
+                volume transaksi sudah besar).</p>
+        </section>
+
+        <div
+            style="margin-top: 4rem; padding: 2rem; border: 2px solid var(--accent-color); border-radius: 20px; background: rgba(0, 170, 255, 0.1); text-align: center;">
+            <h3 style="color: var(--accent-color); margin-top: 0; font-size: 2.5rem;">Kesimpulan Strategis</h3>
+            <p style="font-size: 1.5rem;">Jastip dalam negeri layak direalisasikan jika fokus pada: <strong>Oleh-oleh,
+                    UMKM, Barang Rapuh, dan Barang Emosional</strong>.<br><br>Jangan bersaing dengan kurir logistik
+                massal. Posisikan sebagai layanan yang <strong>"Lebih Personal, Cepat, dan Terpercaya"</strong>.</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Jastip Analytics Presentation. Created by </p>
+
+            Farhan Yahya Hadil - 2802481531</p>
+            Radja Triyasa - 2802482976</p>
+            Samuel Azriel Rachmat - 2802481494</p>
+            Yezak Damar Salim - 2802436061.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Reveal Animations on Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.glass-panel');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>
